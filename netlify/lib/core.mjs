@@ -23,6 +23,16 @@ export const DEFAULT_TEAM = {
     photo: "rachelle",
     owner: true,
     active: true
+  },
+  christian: {
+    slug: "christian",
+    name: "Christian Panier",
+    title: "Director of Business Development",
+    phone: "+12039790136",
+    email: "development@rkrbusinessconsulting.com",
+    linkedin: "",
+    photo: "",
+    active: true
   }
 };
 
