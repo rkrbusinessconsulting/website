@@ -47,7 +47,7 @@ export default async req => {
       const slug = clean(b.slug, 40).toLowerCase();
       if (DEFAULT_TEAM[slug] && DEFAULT_TEAM[slug].owner) return json({ error: "cannot_remove_owner" }, 400);
       // Keep the record (inactive) so past scans still show a name.
-      const prev = await store.get(slug, { type: "json" });
+      const prev = (await store.get(slug, { type: "json" })) || DEFAULT_TEAM[slug];
       if (prev) await store.setJSON(slug, { ...prev, active: false, removed: new Date().toISOString() });
       return json({ ok: true, team: await listMembers() });
     }
